@@ -25,4 +25,8 @@ def counting_sort(arr, min_val=None, max_val=None):
     for i in range(len(arr)):
         arr[i] = output[i]
 
+<<<<<<< HEAD
     return arr
+=======
+    return arr
+>>>>>>> aa4fd27d39241e3aa30c5e90195f22aa371aff4a

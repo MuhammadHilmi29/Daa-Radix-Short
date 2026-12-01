@@ -9,5 +9,10 @@ def insertion_sort(arr):
             j -= 1
 
         arr[j + 1] = key
+<<<<<<< HEAD
+
+    return arr
+=======
         
     return arr
+>>>>>>> aa4fd27d39241e3aa30c5e90195f22aa371aff4a

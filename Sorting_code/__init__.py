@@ -1,3 +1,8 @@
+<<<<<<< HEAD
+from .adaptive_hybrid_sort import adaptive_hybrid_sort
+
+__all__ = ["adaptive_hybrid_sort"]
+=======
 from .adaptive_hybrid_sort import AHS, adaptive_hybrid_sort, extract_features
 from .counting_sort import counting_sort
 from .insertion_sort import insertion_sort
@@ -7,3 +12,4 @@ __all__ = [
     "AHS", "adaptive_hybrid_sort", "extract_features",
     "counting_sort", "insertion_sort", "radix_sort",
 ]
+>>>>>>> aa4fd27d39241e3aa30c5e90195f22aa371aff4a
