@@ -1,5 +1,5 @@
 import pandas as pd
-from adaptive_hybrid_sort import adaptive_hybrid_sort
+from Sorting_code.adaptive_hybrid_sort import adaptive_hybrid_sort
 
 # 1. BACA FILE EXCEL
 df = pd.read_excel("Untitled spreadsheet (3).xlsx")
