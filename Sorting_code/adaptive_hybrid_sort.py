@@ -4,9 +4,9 @@ from enum import Enum, auto
 import math
 from pathlib import Path
 
-from counting_sort import counting_sort
-from insertion_sort import insertion_sort
-from radix_sort import radix_sort
+from .counting_sort import counting_sort
+from .insertion_sort import insertion_sort
+from .radix_sort import radix_sort
 
 
 class State(Enum):
