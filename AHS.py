@@ -99,11 +99,16 @@ def _counting_sort_by_digit(array, exp, base):
         array[i] = output[i]
 
 
-def _radix_sort_non_negative(array, base=10):
+def radix_sort(array, key_range=None):
     if len(array) <= 1:
         return array
 
+    if key_range is None:
+        key_range = max(array) - min(array) + 1
+
+    base = 256 if key_range > 1_000_000 else 10
     max_val = max(array)
+
     if base == 256:
         shift = 0
         while (max_val >> shift) > 0:
@@ -114,31 +119,6 @@ def _radix_sort_non_negative(array, base=10):
         while max_val // exp > 0:
             _counting_sort_by_digit(array, exp, base)
             exp *= base
-
-    return array
-
-
-def radix_sort(array, key_range=None):
-    if len(array) <= 1:
-        return array
-
-    if key_range is None:
-        key_range = max(array) - min(array) + 1
-
-    if key_range > 1_000_000:
-        base = 256
-    else:
-        base = 10
-
-    negatives = [-x for x in array if x < 0]
-    positives = [x for x in array if x >= 0]
-
-    sorted_neg = [-x for x in reversed(_radix_sort_non_negative(negatives, base))]
-    sorted_pos = _radix_sort_non_negative(positives, base)
-
-    combined = sorted_neg + sorted_pos
-    for i in range(len(array)):
-        array[i] = combined[i]
 
     return array
 
