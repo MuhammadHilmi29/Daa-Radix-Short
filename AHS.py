@@ -65,35 +65,22 @@ def counting_sort(array, min_val=None, max_val=None):
     return array
 
 
-def _counting_sort_by_digit(array, exp, base):
+def _counting_sort_by_digit(array, exp, base=10):
     n = len(array)
     output = [0] * n
     count = [0] * base
 
-    if base == 256:
-        for num in array:
-            digit = (num >> exp) & 0xFF
-            count[digit] += 1
+    for num in array:
+        digit = (num // exp) % base
+        count[digit] += 1
 
-        for i in range(1, base):
-            count[i] += count[i - 1]
+    for i in range(1, base):
+        count[i] += count[i - 1]
 
-        for num in reversed(array):
-            digit = (num >> exp) & 0xFF
-            output[count[digit] - 1] = num
-            count[digit] -= 1
-    else:
-        for num in array:
-            digit = (num // exp) % base
-            count[digit] += 1
-
-        for i in range(1, base):
-            count[i] += count[i - 1]
-
-        for num in reversed(array):
-            digit = (num // exp) % base
-            output[count[digit] - 1] = num
-            count[digit] -= 1
+    for num in reversed(array):
+        digit = (num // exp) % base
+        output[count[digit] - 1] = num
+        count[digit] -= 1
 
     for i in range(n):
         array[i] = output[i]
@@ -103,25 +90,13 @@ def radix_sort(array, key_range=None):
     if len(array) <= 1:
         return array
 
-    if key_range is None:
-        key_range = max(array) - min(array) + 1
-
-    base = 256 if key_range > 1_000_000 else 10
     max_val = max(array)
-
-    if base == 256:
-        shift = 0
-        while (max_val >> shift) > 0:
-            _counting_sort_by_digit(array, shift, 256)
-            shift += 8
-    else:
-        exp = 1
-        while max_val // exp > 0:
-            _counting_sort_by_digit(array, exp, base)
-            exp *= base
+    exp = 1
+    while max_val // exp > 0:
+        _counting_sort_by_digit(array, exp, 10)
+        exp *= 10
 
     return array
-
 
 def hitung_entropi(array):
     n = len(array)
