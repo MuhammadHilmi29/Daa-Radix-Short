@@ -359,7 +359,10 @@ def clean_text(text):
 
 def normalisasi_pendidikan(text):
     key = str(text).upper().strip()
-    return MAP_PENDIDIKAN.get(key, "Tidak disebutkan")
+    if key in MAP_PENDIDIKAN:
+        return MAP_PENDIDIKAN[key]
+    else:
+        return "TIDAK DISEBUTKAN"
 
 
 def get_angka(text):
@@ -374,10 +377,11 @@ def get_angka(text):
     nums = temp.split()
     if len(nums) == 0:
         return 0, 0
-    if len(nums) == 1:
+    elif len(nums) == 1:
         return int(nums[0]), int(nums[0])
-    return int(nums[0]), int(nums[1])
-
+    else:
+        return int(nums[0]), int(nums[1])
+    
 
 def get_kategori(judul):
     title = str(judul).lower()
@@ -389,7 +393,7 @@ def get_kategori(judul):
         for kw in keywords:
             if " " + kw + " " in title:
                 return kategori
-    return "Lainnya"
+    return "Lainnya"   
 
 
 def olah_data(file_csv="glints_dataset - Copy.csv", ulang=False):
