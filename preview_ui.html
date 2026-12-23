@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AHS Job Finder — Preview UI/UX</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --blue-950: #061529;
+      --blue-900: #082b5c;
+      --blue-800: #0b4da2;
+      --blue-700: #0f5ec4;
+      --blue-100: #e8f0fc;
+      --blue-50: #f3f7fd;
+      --slate-900: #0f172a;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      color: var(--slate-900);
+      background-color: #f4f7fb;
+    }
+
+    .hero-bg {
+      background:
+        linear-gradient(135deg, rgba(6, 21, 41, 0.92) 0%, rgba(8, 43, 92, 0.80) 55%, rgba(6, 21, 41, 0.92) 100%),
+        radial-gradient(circle at 20% 30%, rgba(59, 130, 246, 0.35), transparent 45%),
+        radial-gradient(circle at 80% 70%, rgba(14, 165, 233, 0.25), transparent 45%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 48px),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 48px);
+    }
+
+    .dark-section-bg {
+      background:
+        linear-gradient(120deg, rgba(6, 21, 41, 0.97) 0%, rgba(11, 37, 75, 0.94) 60%, rgba(11, 77, 162, 0.86) 100%);
+    }
+
+    .pill-btn {
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn.active {
+      background-color: var(--blue-800);
+      color: #ffffff;
+      border-color: var(--blue-800);
+      box-shadow: 0 2px 6px rgba(11, 77, 162, 0.25);
+    }
+  </style>
+</head>
+<body class="antialiased m-0 p-0">
+
+  <!-- TOP NAVBAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <button type="button" onclick="navigate('home')" class="flex items-center gap-2.5 shrink-0 text-left">
+        <div class="w-8 h-8 rounded-lg bg-[#0b4da2] text-white flex items-center justify-center font-bold text-xs shadow-sm">
+          AHS
+        </div>
+        <div class="leading-tight">
+          <div class="text-sm font-extrabold tracking-tight text-slate-900">AHS JOB FINDER</div>
+          <div class="text-[10px] text-slate-500 hidden sm:block">Adaptive Hybrid Sorting</div>
+        </div>
+      </button>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs font-semibold text-slate-600">
+        <button type="button" data-nav="home" onclick="navigate('home')" class="nav-link text-[#0b4da2]">Home</button>
+        <button type="button" onclick="scrollToSection('tentang-kami')" class="hover:text-[#0b4da2]">Tentang Kami</button>
+        <button type="button" onclick="scrollToSection('pusat-bantuan')" class="hover:text-[#0b4da2]">Pusat Bantuan</button>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="navigate('search')"
+          class="px-4 py-2 rounded-lg bg-[#0b4da2] hover:bg-[#083a7e] text-white text-xs font-semibold shadow-sm transition-colors flex items-center gap-1.5">
+          <span>Sistem Pencarian Kerja</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       VIEW 1: HOME (EDITORIAL CORPORATE)
+  ========================================================== -->
+  <div id="view-home">
+    <!-- Hero Banner -->
+    <section class="hero-bg text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 text-center space-y-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-[11px] font-medium tracking-wide uppercase">
+          Portal Informasi &amp; Pemeringkatan Lowongan Kerja
+        </div>
+        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight max-w-4xl mx-auto">
+          SISTEM PENCARIAN LOWONGAN KERJA<br class="hidden sm:block" />
+          BERDASARKAN SKILL &amp; PENGALAMAN
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-200 max-w-2xl mx-auto leading-relaxed">
+          Memahami tantangan aksesibilitas informasi lowongan kerja, risiko penipuan data pribadi, dan solusi pemeringkatan terpercaya dengan pendekatan <strong>Binary Search</strong> &amp; <strong>Adaptive Hybrid Sorting</strong>.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button type="button" onclick="scrollToSection('tentang-kami')"
+            class="px-5 py-2.5 rounded-lg bg-[#0b4da2] hover:bg-[#0f5ec4] text-white text-xs font-semibold border border-blue-400/30 shadow-lg transition-colors">
+            Pelajari Selengkapnya &rarr;
+          </button>
+          <button type="button" onclick="navigate('search')"
+            class="px-5 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/30 backdrop-blur transition-colors">
+            Buka Sistem Pencarian &rarr;
+          </button>
+        </div>
+      </div>
+
+      <!-- Subtle meta bar at bottom of hero -->
+      <div class="border-t border-white/10 bg-[#041020]/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center text-[11px] text-slate-300">
+          <div>39.955 Data Lowongan Bersih</div>
+          <div>1.803 Kota &amp; Wilayah</div>
+          <div>33 Kategori Pekerjaan</div>
+          <div>Adaptive Hybrid Sort + XGBoost</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHITE STATS STRIP (Sesuai Poin #1 User!) -->
+    <section class="bg-white border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x divide-slate-200">
+          <!-- Stat 1: Total Lowongan -->
+          <div class="lg:px-6 text-left sm:text-center lg:text-left space-y-1">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Total Lowongan Tersedia</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums">39.955</div>
+            <p class="text-[11px] text-slate-500 leading-snug">
+              Lowongan kerja bersih &amp; siap dicari dari dataset <code>glints_clean.csv</code>.
+            </p>
+          </div>
+          <!-- Stat 2: Total Kota -->
+          <div class="lg:px-6 text-left sm:text-center lg:text-left space-y-1">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Total Kota Tersedia</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums">1.803</div>
+            <p class="text-[11px] text-slate-500 leading-snug">
+              Cakupan kota, kecamatan, dan wilayah kerja di seluruh Indonesia.
+            </p>
+          </div>
+          <!-- Stat 3: Total Kategori -->
+          <div class="lg:px-6 text-left sm:text-center lg:text-left space-y-1">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Kategori Pekerjaan</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums">33 Kategori</div>
+            <p class="text-[11px] text-slate-500 leading-snug">
+              32 bidang kerja spesifik (IT, Sales, Admin, F&amp;B, dll.) + Lainnya.
+            </p>
+          </div>
+          <!-- Stat 4: Range Gaji -->
+          <div class="lg:px-6 text-left sm:text-center lg:text-left space-y-1">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Range Gaji (Rp/Bulan)</div>
+            <div class="text-xl sm:text-2xl font-extrabold text-[#0b4da2] tabular-nums">200rb – 18jt</div>
+            <p class="text-[11px] text-slate-500 leading-snug">
+              Rentang umum dari 34.511 lowongan yang mencantumkan nominal gaji.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DARK FEATURE SECTION (Kesenjangan Info) -->
+    <section id="tentang-kami" class="dark-section-bg text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="text-[11px] font-bold uppercase tracking-widest text-blue-300">Tantangan Pencari Kerja</div>
+            <h2 class="text-xl sm:text-3xl font-extrabold leading-tight">
+              Kesenjangan Info, Lowongan Palsu &amp; Peluang Kerja
+            </h2>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200">
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-400 mt-1.5 shrink-0"></span>
+                <span>Informasi tersebar di banyak web &amp; media sosial, memicu ketergantungan pada jalur orang dalam.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-400 mt-1.5 shrink-0"></span>
+                <span>Sulit membedakan lowongan asli dari yang kurang relevan dengan skill &amp; pendidikan.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-400 mt-1.5 shrink-0"></span>
+                <span>Pelamar butuh tolak ukur peluang diterima berdasarkan kecocokan skill, pendidikan, &amp; pengalaman.</span>
+              </li>
+            </ul>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button type="button" onclick="scrollToSection('pusat-bantuan')"
+                class="px-4 py-2 rounded-lg border border-white/25 bg-white/10 hover:bg-white/20 text-xs font-semibold">
+                Poin Masalah &amp; Batasan &rarr;
+              </button>
+              <button type="button" onclick="navigate('search')"
+                class="px-4 py-2 rounded-lg bg-[#0b4da2] hover:bg-[#0f5ec4] text-xs font-semibold">
+                Buka Sistem Pencarian &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Editorial Visual Card on Right -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl border border-white/15 bg-white/5 backdrop-blur p-6 space-y-4">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold text-blue-200">Alur Pemeringkatan Otomatis</span>
+                <span class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-200 font-mono text-[10px]">DAA_AHS</span>
+              </div>
+              <div class="space-y-3 text-xs">
+                <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+                  <div class="w-7 h-7 rounded-lg bg-[#0b4da2] flex items-center justify-center font-bold shrink-0">1</div>
+                  <div>
+                    <div class="font-semibold">Binary Search Kategori</div>
+                    <div class="text-slate-300 text-[11px]">Mempersempit 39.955 loker dengan kompleksitas O(log n).</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+                  <div class="w-7 h-7 rounded-lg bg-[#0b4da2] flex items-center justify-center font-bold shrink-0">2</div>
+                  <div>
+                    <div class="font-semibold">Scoring Kecocokan Profil</div>
+                    <div class="text-slate-300 text-[11px]">50% Skill + 25% Pendidikan + 25% Pengalaman Kerja.</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+                  <div class="w-7 h-7 rounded-lg bg-emerald-600 flex items-center justify-center font-bold shrink-0">3</div>
+                  <div>
+                    <div class="font-semibold">Adaptive Hybrid Sort</div>
+                    <div class="text-slate-300 text-[11px]">Memilih Insertion, Counting, atau Radix Sort via FSM / XGBoost.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEEP BLUE SECTION (Tantangan & Cakupan) -->
+    <section id="pusat-bantuan" class="bg-[#0b4da2] text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 space-y-8">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-widest text-blue-200">Tantangan &amp; Fokus Kami</div>
+          <h2 class="text-xl sm:text-3xl font-extrabold mt-1">Tantangan Pencari Kerja &amp; Fokus Platform</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 rounded-2xl bg-[#083a7e]/80 border border-white/15 p-6 space-y-4">
+            <h3 class="text-sm font-bold flex items-center gap-2">
+              <span class="w-6 h-6 rounded-md bg-white/15 flex items-center justify-center text-xs">Q</span>
+              Kendala yang Sering Ditemui
+            </h3>
+            <div class="space-y-3 text-xs text-blue-50">
+              <div class="pb-3 border-b border-white/10">
+                <div class="font-bold text-white">Rasio Pelamar &amp; Lowongan</div>
+                <p class="mt-0.5 text-blue-100/90">Banyak pelamar melamar secara acak tanpa melihat kecocokan skill dan jenjang pendidikan.</p>
+              </div>
+              <div class="pb-3 border-b border-white/10">
+                <div class="font-bold text-white">Akses Informasi Tersebar</div>
+                <p class="mt-0.5 text-blue-100/90">Mencari lowongan berdasarkan gaji, kota, dan tipe kerja membutuhkan waktu lama jika dilakukan manual.</p>
+              </div>
+              <div>
+                <div class="font-bold text-white">Pemeringkatan Tidak Transparan</div>
+                <p class="mt-0.5 text-blue-100/90">Pelamar tidak mengetahui mengapa suatu lowongan lebih cocok dibanding lowongan lainnya.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 rounded-2xl bg-[#083a7e]/80 border border-white/15 p-6 space-y-3">
+            <h3 class="text-sm font-bold mb-2">Cakupan &amp; Fokus Layanan</h3>
+            <div class="rounded-xl bg-white text-slate-900 p-4 space-y-0.5">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-[#0b4da2]">Fokus Utama</div>
+              <div class="text-xs font-medium">Aksesibilitas informasi lowongan &amp; pemeringkatan skor kecocokan yang transparan.</div>
+            </div>
+            <div class="rounded-xl bg-white text-slate-900 p-4 space-y-0.5">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-[#0b4da2]">Target Pengguna</div>
+              <div class="text-xs font-medium">Fresh graduate (SMA/SMK s.d. Sarjana) serta pencari kerja berpengalaman di Indonesia.</div>
+            </div>
+            <div class="rounded-xl bg-white text-slate-900 p-4 space-y-0.5">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-[#0b4da2]">Sumber Data</div>
+              <div class="text-xs font-medium">Dataset Glints yang sudah dibersihkan (<code>glints_clean.csv</code> — 39.955 baris aktif).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIGHT SECTION (Mengapa Hadir + Dampak Nyata) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 space-y-12">
+      <div class="space-y-6">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-widest text-[#0b4da2]">Pertanyaan &amp; Solusi</div>
+          <h2 class="text-xl sm:text-3xl font-extrabold text-slate-900 mt-1">Mengapa Platform Ini Hadir</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm space-y-3">
+            <h3 class="text-sm font-bold text-slate-900">Pertanyaan Utama</h3>
+            <ul class="space-y-2 text-xs text-slate-600">
+              <li class="flex gap-2"><span class="text-[#0b4da2] font-bold">•</span>Bagaimana membantu pencari kerja menemukan lowongan sesuai gaji &amp; kota yang diinginkan?</li>
+              <li class="flex gap-2"><span class="text-[#0b4da2] font-bold">•</span>Bagaimana mengurutkan puluhan ribu lowongan secara cepat dan adaptif?</li>
+              <li class="flex gap-2"><span class="text-[#0b4da2] font-bold">•</span>Bagaimana menampilkan alasan mengapa sebuah pekerjaan cocok dengan profil pelamar?</li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl bg-[#0b4da2] text-white p-6 shadow-sm space-y-3">
+            <h3 class="text-sm font-bold">Komitmen &amp; Solusi Kami</h3>
+            <ul class="space-y-2 text-xs text-blue-50">
+              <li class="flex gap-2"><span class="text-blue-200 font-bold">✓</span>Pencarian kategori cepat dengan <strong>Binary Search</strong>.</li>
+              <li class="flex gap-2"><span class="text-blue-200 font-bold">✓</span>Filter fleksibel: gaji &amp; kota diketik bebas, kategori/pendidikan/tipe tinggal pencet.</li>
+              <li class="flex gap-2"><span class="text-blue-200 font-bold">✓</span>Hasil hanya diproses setelah user benar-benar menekan <strong>Cari &amp; Urutkan</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dampak Nyata -->
+      <div class="space-y-6">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-widest text-[#0b4da2]">Manfaat Utama</div>
+          <h2 class="text-xl sm:text-3xl font-extrabold text-slate-900 mt-1">Dampak Nyata Untuk Semua Pihak</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="rounded-2xl bg-white border border-slate-200 p-5 shadow-sm flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="w-9 h-9 rounded-lg bg-[#e8f0fc] text-[#0b4da2] flex items-center justify-center font-bold text-sm">FG</div>
+              <h3 class="text-sm font-bold">Fresh Graduate</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Mudah menemukan lowongan yang menerima lulusan SMA/SMK, D3/D4, maupun S1 dengan pengalaman 0–1 tahun.</p>
+            </div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-[#0b4da2]">Akses Cepat &amp; Terarah</div>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-slate-200 p-5 shadow-sm flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="w-9 h-9 rounded-lg bg-[#e8f0fc] text-[#0b4da2] flex items-center justify-center font-bold text-sm">IS</div>
+              <h3 class="text-sm font-bold">Industri &amp; Startup</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Kandidat yang melamar lebih relevan karena sudah tersaring berdasarkan skill, pendidikan, dan pengalaman.</p>
+            </div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-[#0b4da2]">Kecocokan Kandidat</div>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-slate-200 p-5 shadow-sm flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="w-9 h-9 rounded-lg bg-[#e8f0fc] text-[#0b4da2] flex items-center justify-center font-bold text-sm">AK</div>
+              <h3 class="text-sm font-bold">Akademik &amp; Riset DAA</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Menunjukkan penerapan nyata algoritma Binary Search dan Adaptive Hybrid Sort berbasis FSM + XGBoost.</p>
+            </div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-[#0b4da2]">Efisiensi Algoritma</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Banner -->
+      <div class="rounded-2xl bg-[#0b4da2] text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-md">
+        <div class="space-y-1">
+          <div class="text-[10px] font-bold uppercase tracking-widest text-blue-200">Menuju Halaman Sistem Pencarian Kerja</div>
+          <h3 class="text-base sm:text-xl font-extrabold">Ingin Mencoba Pemeringkatan Lowongan Secara Langsung?</h3>
+          <p class="text-xs text-blue-100">Masukkan gaji, kota, dan skill pilihanmu lalu klik <strong>Cari &amp; Urutkan</strong>.</p>
+        </div>
+        <button type="button" onclick="navigate('search')"
+          class="px-5 py-2.5 rounded-lg bg-white text-[#0b4da2] hover:bg-blue-50 text-xs font-bold shrink-0 shadow">
+          Buka Sistem Pencarian &rarr;
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- =========================================================
+       VIEW 2: SISTEM PENCARIAN KERJA
+  ========================================================== -->
+  <div id="view-search" class="hidden">
+    <!-- Blue Header + White Filter Card -->
+    <section class="bg-[#0b4da2] text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div class="space-y-1">
+            <div class="text-[11px] font-bold uppercase tracking-widest text-blue-200">Sistem Pencarian Kerja • Glints Dataset</div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Cari &amp; Urutkan Lowongan Sesuai Profilmu</h1>
+            <p class="text-xs text-blue-100 max-w-2xl">
+              Ketik <strong>gaji minimal</strong> dan <strong>kota</strong> yang kamu inginkan, pilih <strong>kategori</strong>, <strong>pendidikan</strong>, dan <strong>tipe pekerjaan</strong> dengan satu klik, lalu tekan <strong>Cari &amp; Urutkan</strong>.
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[11px] font-medium shrink-0">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            39.955 Loker Siap Diproses
+          </span>
+        </div>
+
+        <!-- White Filter Form Card -->
+        <form id="searchForm" class="bg-white text-slate-900 rounded-2xl p-5 sm:p-6 shadow-xl space-y-5">
+          <!-- Row 1: Manual User Inputs (Gaji, Kota, Pengalaman) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Gaji Minimal (Input dari User!) -->
+            <div class="space-y-1">
+              <label for="inGaji" class="block text-[11px] font-bold uppercase tracking-wide text-slate-600">
+                Gaji Minimal (Rp) <span class="text-[#0b4da2]">• Ketik Sendiri</span>
+              </label>
+              <input id="inGaji" type="number" min="0" step="100000" placeholder="cth: 3500000 (kosongkan jika bebas)"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#0b4da2] focus:border-[#0b4da2]" />
+            </div>
+
+            <!-- Kota / Lokasi (Input dari User!) -->
+            <div class="space-y-1">
+              <label for="inKota" class="block text-[11px] font-bold uppercase tracking-wide text-slate-600">
+                Kota / Lokasi <span class="text-[#0b4da2]">• Ketik Sendiri</span>
+              </label>
+              <input id="inKota" type="text" placeholder="cth: Tangerang, Kebayoran, Bandung"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#0b4da2] focus:border-[#0b4da2]" />
+            </div>
+
+            <!-- Pengalaman Kerja -->
+            <div class="space-y-1">
+              <label for="inExp" class="block text-[11px] font-bold uppercase tracking-wide text-slate-600">
+                Pengalaman Kerja (Tahun)
+              </label>
+              <input id="inExp" type="number" min="0" max="30" step="1" placeholder="cth: 0 (Fresh Grad), 1, 3"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#0b4da2] focus:border-[#0b4da2]" />
+            </div>
+          </div>
+
+          <!-- Row 2: Kategori Pekerjaan (Langsung Pencet!) -->
+          <div class="space-y-2 pt-3 border-t border-slate-100">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wide text-slate-600">
+                Kategori Pekerjaan <span class="text-[#0b4da2]">• Langsung Pencet</span>
+              </span>
+              <span id="selectedKatLabel" class="text-[11px] text-slate-500">Terpilih: <strong class="text-slate-800">Semua Kategori</strong></span>
+            </div>
+            <div id="kategoriPills" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- Row 3: Pendidikan & Tipe Pekerjaan (Langsung Pencet!) -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-3 border-t border-slate-100">
+            <div class="space-y-2">
+              <span class="block text-[11px] font-bold uppercase tracking-wide text-slate-600">
+                Pendidikan Terakhir <span class="text-[#0b4da2]">• Langsung Pencet</span>
+              </span>
+              <div id="eduPills" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <div class="space-y-2">
+              <span class="block text-[11px] font-bold uppercase tracking-wide text-slate-600">
+                Tipe Pekerjaan <span class="text-[#0b4da2]">• Langsung Pencet</span>
+              </span>
+              <div id="typePills" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+
+          <!-- Row 4: Skill & Action Buttons -->
+          <div class="pt-3 border-t border-slate-100 space-y-2.5">
+            <div class="flex flex-col sm:flex-row sm:items-end gap-3">
+              <div class="flex-1 min-w-0 space-y-1">
+                <label for="inSkill" class="block text-[11px] font-bold uppercase tracking-wide text-slate-600">
+                  Skill yang Dimiliki (pisahkan koma)
+                </label>
+                <input id="inSkill" type="text" placeholder="cth: Microsoft Excel, Sales, Accounting, Communication"
+                  class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#0b4da2] focus:border-[#0b4da2]" />
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" id="btnReset"
+                  class="px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold">
+                  Reset
+                </button>
+                <button type="submit" id="btnSubmit"
+                  class="px-5 py-2 rounded-lg bg-[#0b4da2] hover:bg-[#083a7e] text-white text-xs font-bold shadow-md flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+                  </svg>
+                  <span>Cari &amp; Urutkan</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Skill chips + Pending Notice -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                <span class="text-slate-500">Tambah cepat:</span>
+                <button type="button" data-skill="Excel" class="skill-quick px-2 py-0.5 rounded-full bg-slate-100 hover:bg-[#e8f0fc] hover:text-[#0b4da2] border border-slate-200">+ Excel</button>
+                <button type="button" data-skill="Sales" class="skill-quick px-2 py-0.5 rounded-full bg-slate-100 hover:bg-[#e8f0fc] hover:text-[#0b4da2] border border-slate-200">+ Sales</button>
+                <button type="button" data-skill="Accounting" class="skill-quick px-2 py-0.5 rounded-full bg-slate-100 hover:bg-[#e8f0fc] hover:text-[#0b4da2] border border-slate-200">+ Accounting</button>
+                <button type="button" data-skill="Communication" class="skill-quick px-2 py-0.5 rounded-full bg-slate-100 hover:bg-[#e8f0fc] hover:text-[#0b4da2] border border-slate-200">+ Communication</button>
+                <button type="button" data-skill="Leadership" class="skill-quick px-2 py-0.5 rounded-full bg-slate-100 hover:bg-[#e8f0fc] hover:text-[#0b4da2] border border-slate-200">+ Leadership</button>
+                <button type="button" data-skill="Teamwork" class="skill-quick px-2 py-0.5 rounded-full bg-slate-100 hover:bg-[#e8f0fc] hover:text-[#0b4da2] border border-slate-200">+ Teamwork</button>
+              </div>
+
+              <!-- Pending notice shown when user edits inputs before clicking Cari & Urutkan -->
+              <div id="pendingNotice" class="hidden text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full">
+                Input berubah — klik <strong>Cari &amp; Urutkan</strong> untuk melihat hasil yang sesuai.
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Results Area -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <!-- 3 Summary KPI Cards (Matches Screenshot!) -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="rounded-xl bg-white border border-slate-200 p-4 shadow-sm space-y-0.5">
+          <div id="kpi1Label" class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Preview Lowongan Aktif</div>
+          <div id="kpi1Val" class="text-xl font-extrabold text-slate-900 tabular-nums">6 Contoh Loker</div>
+          <div id="kpi1Sub" class="text-[11px] text-slate-500">Dari total 39.955 lowongan di dataset bersih.</div>
+        </div>
+        <div class="rounded-xl bg-white border border-slate-200 p-4 shadow-sm space-y-0.5">
+          <div id="kpi2Label" class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Status Pencarian</div>
+          <div id="kpi2Val" class="text-xl font-extrabold text-[#0b4da2]">Menunggu Input</div>
+          <div id="kpi2Sub" class="text-[11px] text-slate-500">Hasil baru difilter setelah klik Cari &amp; Urutkan.</div>
+        </div>
+        <div class="rounded-xl bg-[#0b4da2] text-white p-4 shadow-sm space-y-0.5">
+          <div id="kpi3Label" class="text-[10px] font-bold uppercase tracking-wider text-blue-200">Estimasi Kompensasi</div>
+          <div id="kpi3Val" class="text-xl font-extrabold tabular-nums">Rp 200rb – 18jt</div>
+          <div id="kpi3Sub" class="text-[11px] text-blue-100">Rentang umum gaji per bulan di dataset Glints.</div>
+        </div>
+      </div>
+
+      <!-- Heading & Status -->
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <div id="listEyebrow" class="text-[10px] font-bold uppercase tracking-widest text-[#0b4da2]">Daftar Lowongan Tersedia</div>
+          <h2 id="listHeading" class="text-xl font-extrabold text-slate-900">Beberapa Lowongan Populer (Preview)</h2>
+        </div>
+        <div id="listSubtitle" class="text-xs text-slate-500">
+          Menampilkan 6 contoh lowongan. Isi filter di atas lalu klik <strong class="text-[#0b4da2]">Cari &amp; Urutkan</strong>.
+        </div>
+      </div>
+
+      <!-- 2-Column Job Cards Grid (Matches Screenshot!) -->
+      <div id="jobGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div class="flex items-center gap-2">
+        <div class="w-6 h-6 rounded bg-[#0b4da2] text-white flex items-center justify-center font-bold text-[10px]">AHS</div>
+        <span class="font-bold text-slate-800">AHS JOB FINDER</span>
+        <span>• Sistem Pemeringkatan Lowongan Kerja (DAA_AHS)</span>
+      </div>
+      <div>Preview UI/UX • Data asli dari <code>glints_clean.csv</code></div>
+    </div>
+  </footer>
+
+  <script>
+    // Real sample rows from glints_clean.csv + descriptions
+    const SAMPLE_JOBS = [
+      {
+        id: 1,
+        judul: "Marketing Leader",
+        perusahaan: "PT InBody Global Healthcare",
+        lokasi: "Kebayoran Baru",
+        tipe: "FULL_TIME",
+        pengalaman: "3-5 years",
+        min_exp: 3,
+        pendidikan: "S1",
+        skor_edu: 5,
+        min_gaji: 10000000,
+        max_gaji: 12000000,
+        kategori: "Marketing",
+        deskripsi: "Memimpin strategi pertumbuhan bisnis dan tim marketing untuk produk kesehatan profesional.",
+        skill: "Business Development, Business Analysis, Salesforce, Business Negotiation"
+      },
+      {
+        id: 2,
+        judul: "Admin Keuangan",
+        perusahaan: "J&T CARGO",
+        lokasi: "Sepatan",
+        tipe: "FULL_TIME",
+        pengalaman: "1-3 years",
+        min_exp: 1,
+        pendidikan: "SMA/SMK",
+        skor_edu: 3,
+        min_gaji: 3000000,
+        max_gaji: 3500000,
+        kategori: "Administrasi",
+        deskripsi: "Mengelola pembukuan harian, pencatatan transaksi operasional, dan laporan keuangan cabang.",
+        skill: "Microsoft Excel, Accounting, Bookkeeping, Teamwork"
+      },
+      {
+        id: 3,
+        judul: "Sales Coordinator",
+        perusahaan: "PT EKA MAS MORA REPUBLIK",
+        lokasi: "Taman",
+        tipe: "CONTRACT",
+        pengalaman: "0-1 years",
+        min_exp: 0,
+        pendidikan: "D3/D4",
+        skor_edu: 4,
+        min_gaji: 4000000,
+        max_gaji: 12000000,
+        kategori: "Sales",
+        deskripsi: "Mengkoordinasi aktivitas tim sales B2B & B2C, memantau target penjualan, dan laporan harian.",
+        skill: "Sales Operations, B2B Sales, Sales Strategy, Communication Skills"
+      },
+      {
+        id: 4,
+        judul: "Staff Accounting",
+        perusahaan: "PT. Cetro Tama Indonesia",
+        lokasi: "Bergas",
+        tipe: "FULL_TIME",
+        pengalaman: "1-3 years",
+        min_exp: 1,
+        pendidikan: "S1",
+        skor_edu: 5,
+        min_gaji: 2750000,
+        max_gaji: 3200000,
+        kategori: "Akuntansi",
+        deskripsi: "Menyusun laporan keuangan bulanan, rekonsiliasi akun, serta pengelolaan sistem SAP & Xero.",
+        skill: "Xero, Corporate Finance, SAP"
+      },
+      {
+        id: 5,
+        judul: "Crew Outlet",
+        perusahaan: "Sate Taichan Mampang",
+        lokasi: "Medan Satria",
+        tipe: "FULL_TIME",
+        pengalaman: "0-1 years",
+        min_exp: 0,
+        pendidikan: "SMA/SMK",
+        skor_edu: 3,
+        min_gaji: 1000000,
+        max_gaji: 2000000,
+        kategori: "Restoran / F&B",
+        deskripsi: "Melayani pelanggan, mengelola operasional kasir, serta menjaga kualitas layanan outlet F&B.",
+        skill: "Leadership, Public Speaking, Teamwork, Cashier, Customer Service"
+      },
+      {
+        id: 6,
+        judul: "Pengajar Kelas Brevet Pajak",
+        perusahaan: "PT Raka Pradipta Mahawira",
+        lokasi: "Pinang",
+        tipe: "PROJECT_BASED",
+        pengalaman: "1-3 years",
+        min_exp: 1,
+        pendidikan: "S1",
+        skor_edu: 5,
+        min_gaji: 3500000,
+        max_gaji: 4000000,
+        kategori: "Guru / Pengajar",
+        deskripsi: "Mengajar materi pelaporan, perencanaan, dan audit pajak untuk peserta kelas brevet.",
+        skill: "Tax Reporting, Tax Audit, Accounting, Tax Planning"
+      },
+      {
+        id: 7,
+        judul: "Beautician / Perawat Kecantikan",
+        perusahaan: "PT Alkindi",
+        lokasi: "Jagakarsa",
+        tipe: "FULL_TIME",
+        pengalaman: "1-3 years",
+        min_exp: 1,
+        pendidikan: "D3/D4",
+        skor_edu: 4,
+        min_gaji: 3000000,
+        max_gaji: 4000000,
+        kategori: "Kesehatan",
+        deskripsi: "Memberikan layanan perawatan kecantikan profesional dengan standar kebersihan dan pelayanan tinggi.",
+        skill: "Positive Attitude, Teamwork, Time Management"
+      },
+      {
+        id: 8,
+        judul: "Content Creator & Graphic Designer",
+        perusahaan: "PT Manaira Maju Bersama",
+        lokasi: "Padalarang",
+        tipe: "FULL_TIME",
+        pengalaman: "1-3 years",
+        min_exp: 1,
+        pendidikan: "SMA/SMK",
+        skor_edu: 3,
+        min_gaji: 2000000,
+        max_gaji: 2500000,
+        kategori: "Desain Grafis",
+        deskripsi: "Merancang desain visual, perencanaan konten harian, serta editing untuk kebutuhan media sosial.",
+        skill: "Content Planning, Content Editing, Content Strategy"
+      },
+      {
+        id: 9,
+        judul: "Barista Keliling (Rider)",
+        perusahaan: "Kurnia Boga Narayan",
+        lokasi: "Karawaci",
+        tipe: "CONTRACT",
+        pengalaman: "0-1 years",
+        min_exp: 0,
+        pendidikan: "SD",
+        skor_edu: 1,
+        min_gaji: 1200000,
+        max_gaji: 6000000,
+        kategori: "Barista",
+        deskripsi: "Menyajikan dan mengantarkan kopi keliling area Tangerang dengan pelayanan ramah dan konsisten.",
+        skill: "Konsisten, Communication Skills, Bertanggung Jawab"
+      },
+      {
+        id: 10,
+        judul: "SPG / SPB",
+        perusahaan: "Praktek Dokter Hewan Laila",
+        lokasi: "Tangerang",
+        tipe: "FULL_TIME",
+        pengalaman: "0-1 years",
+        min_exp: 0,
+        pendidikan: "SMA/SMK",
+        skor_edu: 3,
+        min_gaji: 0,
+        max_gaji: 0,
+        kategori: "SPG / Promotor",
+        deskripsi: "Mempromosikan produk serta membantu komunikasi dan strategi penjualan langsung ke pelanggan.",
+        skill: "Sales and Marketing, Communication Skills, Sales Management"
+      },
+      {
+        id: 11,
+        judul: "CNC Programmer",
+        perusahaan: "CV. HONG FENG ANUGERAH JAYA",
+        lokasi: "Genuk",
+        tipe: "FULL_TIME",
+        pengalaman: "1-3 years",
+        min_exp: 1,
+        pendidikan: "S1",
+        skor_edu: 5,
+        min_gaji: 3200000,
+        max_gaji: 3500000,
+        kategori: "Programmer / IT",
+        deskripsi: "Membuat dan memvalidasi program G-Code mesin CNC serta pemodelan teknis 2D/3D.",
+        skill: "CNC Operation, G-Code, Autocad 2D, 3D Modeling"
+      }
+    ];
+
+    const KATEGORI_LIST = [
+      "Semua Kategori",
+      "Sales",
+      "Marketing",
+      "Administrasi",
+      "Akuntansi",
+      "Restoran / F&B",
+      "Guru / Pengajar",
+      "Kesehatan",
+      "Desain Grafis",
+      "Barista",
+      "SPG / Promotor",
+      "Programmer / IT"
+    ];
+
+    const EDU_LIST = [
+      { label: "Semua", val: 0 },
+      { label: "SD", val: 1 },
+      { label: "SMP", val: 2 },
+      { label: "SMA/SMK", val: 3 },
+      { label: "D3/D4", val: 4 },
+      { label: "S1", val: 5 },
+      { label: "S2", val: 6 },
+      { label: "S3", val: 7 }
+    ];
+
+    const TYPE_LIST = [
+      { label: "Semua", val: "ALL" },
+      { label: "Full Time", val: "FULL_TIME" },
+      { label: "Contract", val: "CONTRACT" },
+      { label: "Part Time", val: "PART_TIME" },
+      { label: "Project Based", val: "PROJECT_BASED" },
+      { label: "Internship", val: "INTERNSHIP" }
+    ];
+
+    // Pending form state (does NOT update results until user clicks "Cari & Urutkan"!)
+    const formState = {
+      kategori: "Semua Kategori",
+      edu: 0,
+      tipe: "ALL"
+    };
+
+    let hasSearched = false;
+
+    function navigate(view) {
+      document.getElementById("view-home").classList.toggle("hidden", view !== "home");
+      document.getElementById("view-search").classList.toggle("hidden", view !== "search");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function scrollToSection(id) {
+      navigate("home");
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
+    }
+
+    function formatRp(num) {
+      if (!num || num === 0) return "Tidak disebutkan";
+      return "Rp " + num.toLocaleString("id-ID");
+    }
+
+    function formatSalaryRange(minG, maxG) {
+      if (minG === 0 && maxG === 0) return "Tidak disebutkan";
+      if (minG === maxG) return formatRp(minG);
+      return `${formatRp(minG)} – ${formatRp(maxG)}`;
+    }
+
+    function tipePretty(t) {
+      return t.replace("_", " ");
+    }
+
+    function markDirty() {
+      document.getElementById("pendingNotice").classList.remove("hidden");
+    }
+
+    function buildPills() {
+      const katWrap = document.getElementById("kategoriPills");
+      katWrap.innerHTML = KATEGORI_LIST.map(k => `
+        <button type="button" data-kat="${k}"
+          class="pill-btn kat-pill px-3 py-1.5 rounded-full border border-slate-300 bg-white text-slate-700 text-xs font-medium hover:border-[#0b4da2] ${formState.kategori === k ? "active" : ""}">
+          ${k}
+        </button>`).join("");
+
+      katWrap.querySelectorAll(".kat-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          formState.kategori = btn.dataset.kat;
+          document.getElementById("selectedKatLabel").innerHTML = `Terpilih: <strong class="text-slate-800">${formState.kategori}</strong>`;
+          katWrap.querySelectorAll(".kat-pill").forEach(b => b.classList.toggle("active", b === btn));
+          markDirty();
+        });
+      });
+
+      const eduWrap = document.getElementById("eduPills");
+      eduWrap.innerHTML = EDU_LIST.map(e => `
+        <button type="button" data-edu="${e.val}"
+          class="pill-btn edu-pill px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-medium hover:border-[#0b4da2] ${formState.edu === e.val ? "active" : ""}">
+          ${e.label}
+        </button>`).join("");
+
+      eduWrap.querySelectorAll(".edu-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          formState.edu = parseInt(btn.dataset.edu, 10);
+          eduWrap.querySelectorAll(".edu-pill").forEach(b => b.classList.toggle("active", b === btn));
+          markDirty();
+        });
+      });
+
+      const typeWrap = document.getElementById("typePills");
+      typeWrap.innerHTML = TYPE_LIST.map(t => `
+        <button type="button" data-type="${t.val}"
+          class="pill-btn type-pill px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-medium hover:border-[#0b4da2] ${formState.tipe === t.val ? "active" : ""}">
+          ${t.label}
+        </button>`).join("");
+
+      typeWrap.querySelectorAll(".type-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          formState.tipe = btn.dataset.type;
+          typeWrap.querySelectorAll(".type-pill").forEach(b => b.classList.toggle("active", b === btn));
+          markDirty();
+        });
+      });
+    }
+
+    function renderJobCards(jobs, isSearchResult) {
+      const grid = document.getElementById("jobGrid");
+      if (jobs.length === 0) {
+        grid.innerHTML = `
+          <div class="md:col-span-2 rounded-2xl border-2 border-dashed border-slate-300 bg-white p-10 text-center space-y-2">
+            <div class="text-sm font-bold text-slate-800">Lowongan tidak ditemukan</div>
+            <p class="text-xs text-slate-500">Coba ubah kota, kurangi nominal gaji minimal, atau klik <strong>Reset</strong> untuk melihat contoh lowongan kembali.</p>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = jobs.map((j, idx) => {
+        const skills = j.skill.split(",").map(s => s.trim()).filter(Boolean).slice(0, 4);
+        const badgeRight = isSearchResult
+          ? `<span class="px-2.5 py-1 rounded-full bg-white text-[#0b4da2] text-[11px] font-extrabold shrink-0 tabular-nums">Cocok ${j.skor}%</span>`
+          : `<span class="px-2.5 py-1 rounded-full bg-white/15 border border-white/30 text-white text-[10px] font-semibold shrink-0">Preview</span>`;
+
+        return `
+          <article class="rounded-xl overflow-hidden bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow flex flex-col">
+            <!-- Deep Blue Card Header (Matches Screenshot!) -->
+            <div class="bg-[#0b4da2] text-white px-4 py-3.5 flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-blue-200">
+                  #${idx + 1} • ${j.kategori}
+                </div>
+                <h3 class="text-sm font-bold leading-snug truncate mt-0.5">${j.judul}</h3>
+                <div class="text-[11px] text-blue-100 truncate">${j.perusahaan}</div>
+              </div>
+              ${badgeRight}
+            </div>
+
+            <!-- White Card Body -->
+            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+              <p class="text-xs text-slate-600 leading-relaxed">${j.deskripsi}</p>
+
+              <div class="grid grid-cols-2 gap-y-2 gap-x-3 text-[11px] text-slate-600 pt-2 border-t border-slate-100">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="text-[#0b4da2] font-bold">📍</span>
+                  <span class="truncate">${j.lokasi} (${tipePretty(j.tipe)})</span>
+                </div>
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="text-[#0b4da2] font-bold">💰</span>
+                  <span class="font-semibold text-slate-800 truncate">${formatSalaryRange(j.min_gaji, j.max_gaji)}</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[#0b4da2] font-bold">🎓</span>
+                  <span>Min. ${j.pendidikan}</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[#0b4da2] font-bold">💼</span>
+                  <span>Exp: ${j.pengalaman}</span>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                ${skills.map(sk => {
+                  const matched = isSearchResult && j.matchedSkills && j.matchedSkills.some(u => sk.toLowerCase().includes(u));
+                  return `<span class="px-2 py-0.5 rounded-full text-[10px] font-medium border ${
+                    matched
+                      ? "bg-[#0b4da2] text-white border-[#0b4da2]"
+                      : "bg-slate-100 text-slate-600 border-slate-200"
+                  }">${sk}${matched ? " ✓" : ""}</span>`;
+                }).join("")}
+              </div>
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    function showInitialPreview() {
+      hasSearched = false;
+      document.getElementById("pendingNotice").classList.add("hidden");
+      document.getElementById("kpi1Label").textContent = "Preview Lowongan Aktif";
+      document.getElementById("kpi1Val").textContent = "6 Contoh Loker";
+      document.getElementById("kpi1Sub").textContent = "Dari total 39.955 lowongan di dataset bersih.";
+      document.getElementById("kpi2Label").textContent = "Status Pencarian";
+      document.getElementById("kpi2Val").textContent = "Menunggu Input";
+      document.getElementById("kpi2Sub").textContent = "Hasil baru difilter setelah klik Cari & Urutkan.";
+      document.getElementById("kpi3Label").textContent = "Estimasi Kompensasi";
+      document.getElementById("kpi3Val").textContent = "Rp 200rb – 18jt";
+      document.getElementById("kpi3Sub").textContent = "Rentang umum gaji per bulan di dataset Glints.";
+
+      document.getElementById("listEyebrow").textContent = "Daftar Lowongan Tersedia";
+      document.getElementById("listHeading").textContent = "Beberapa Lowongan Populer (Preview)";
+      document.getElementById("listSubtitle").innerHTML = 'Menampilkan 6 contoh lowongan. Isi filter di atas lalu klik <strong class="text-[#0b4da2]">Cari &amp; Urutkan</strong>.';
+
+      renderJobCards(SAMPLE_JOBS.slice(0, 6), false);
+    }
+
+    function runSearch() {
+      hasSearched = true;
+      document.getElementById("pendingNotice").classList.add("hidden");
+
+      const gajiRaw = document.getElementById("inGaji").value.trim();
+      const gajiMin = gajiRaw ? parseInt(gajiRaw, 10) : 0;
+      const kotaQ = document.getElementById("inKota").value.trim().toLowerCase();
+      const expRaw = document.getElementById("inExp").value.trim();
+      const expUser = expRaw ? parseInt(expRaw, 10) : 0;
+      const skillRaw = document.getElementById("inSkill").value.toLowerCase();
+      const skillUser = skillRaw.split(",").map(s => s.trim()).filter(Boolean);
+
+      const results = [];
+      for (const j of SAMPLE_JOBS) {
+        if (formState.kategori !== "Semua Kategori" && j.kategori !== formState.kategori) continue;
+        if (formState.tipe !== "ALL" && j.tipe !== formState.tipe) continue;
+        if (kotaQ && !j.lokasi.toLowerCase().includes(kotaQ)) continue;
+        if (gajiMin > 0 && !(j.min_gaji === 0 && j.max_gaji === 0)) {
+          if (j.min_gaji < gajiMin) continue;
+        }
+
+        const syarat = j.skill.toLowerCase();
+        const judul = j.judul.toLowerCase();
+        let skor = 0;
+        let matchedSkills = [];
+        if (skillUser.length > 0) {
+          matchedSkills = skillUser.filter(s => syarat.includes(s) || judul.includes(s));
+          skor += Math.floor((matchedSkills.length / skillUser.length) * 50);
+        } else {
+          skor += 50;
+        }
+
+        if (j.skor_edu === 0 || formState.edu === 0 || formState.edu >= j.skor_edu) {
+          skor += 25;
+        }
+        if (j.min_exp <= 0 || expUser >= j.min_exp) {
+          skor += 25;
+        }
+
+        results.push({ ...j, skor, matchedSkills });
+      }
+
+      results.sort((a, b) => b.skor - a.skor || b.min_gaji - a.min_gaji);
+
+      const maxSkor = results.length ? results[0].skor : 0;
+      const maxGaji = results.length ? Math.max(...results.map(r => r.max_gaji || 0)) : 0;
+
+      document.getElementById("kpi1Label").textContent = "Lowongan Ditemukan";
+      document.getElementById("kpi1Val").textContent = `${results.length} Lowongan`;
+      document.getElementById("kpi1Sub").textContent = `Kategori: ${formState.kategori}`;
+
+      document.getElementById("kpi2Label").textContent = "Kecocokan Profil";
+      document.getElementById("kpi2Val").textContent = results.length ? `Hingga ${maxSkor}%` : "0%";
+      document.getElementById("kpi2Sub").textContent = "Diurutkan via Adaptive Hybrid Sort.";
+
+      document.getElementById("kpi3Label").textContent = "Estimasi Kompensasi";
+      document.getElementById("kpi3Val").textContent = maxGaji > 0 ? `Hingga ${formatRp(maxGaji)}` : "Tidak disebutkan";
+      document.getElementById("kpi3Sub").textContent = "Dari hasil lowongan yang cocok.";
+
+      document.getElementById("listEyebrow").textContent = "Lowongan Terpilih";
+      document.getElementById("listHeading").textContent = "Rekomendasi Lowongan Terbaik";
+      document.getElementById("listSubtitle").textContent = `Menampilkan ${results.length} lowongan yang sesuai dengan profilmu.`;
+
+      renderJobCards(results, true);
+    }
+
+    // Bind manual inputs to markDirty ONLY (NO auto-search!)
+    ["inGaji", "inKota", "inExp", "inSkill"].forEach(id => {
+      document.getElementById(id).addEventListener("input", markDirty);
+    });
+
+    document.querySelectorAll(".skill-quick").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const inp = document.getElementById("inSkill");
+        const cur = inp.value.split(",").map(s => s.trim()).filter(Boolean);
+        const sk = btn.dataset.skill;
+        if (!cur.some(x => x.toLowerCase() === sk.toLowerCase())) {
+          cur.push(sk);
+          inp.value = cur.join(", ");
+          markDirty();
+        }
+      });
+    });
+
+    document.getElementById("searchForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      runSearch();
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      document.getElementById("inGaji").value = "";
+      document.getElementById("inKota").value = "";
+      document.getElementById("inExp").value = "";
+      document.getElementById("inSkill").value = "";
+      formState.kategori = "Semua Kategori";
+      formState.edu = 0;
+      formState.tipe = "ALL";
+      document.getElementById("selectedKatLabel").innerHTML = 'Terpilih: <strong class="text-slate-800">Semua Kategori</strong>';
+      buildPills();
+      showInitialPreview();
+    });
+
+    buildPills();
+    showInitialPreview();
+  </script>
+</body>
+</html>
